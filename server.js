@@ -21,8 +21,9 @@ const pool = mysql.createPool({
   database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
-   ssl: process.env.DB_SSL === "true" ? { ca: require("fs").readFileSync(path.join(__dirname, "rds-ca-bundle.pem")), rejectUnauthorized: true } : undefined
+  ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined
 });
+
 const sqs = new SQSClient({ region: process.env.AWS_REGION || "ap-south-1" });
 
 function auth(req, res, next) {
