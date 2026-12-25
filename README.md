@@ -44,3 +44,4 @@ Register a user through the site. Then, in MySQL, promote the intended training 
 `docker run --rm -p 3000:3000 --env-file .env ecommerce:1.0`
 
 The database must be reachable from the container. Do not put production secrets in the image.
+\nCodePipeline automatic trigger test.
