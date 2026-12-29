@@ -135,8 +135,14 @@ app.post("/api/orders", auth, async (req, res) => {
       try {
         await sqs.send(new SendMessageCommand({
           QueueUrl: process.env.ORDER_QUEUE_URL,
-          MessageBody: JSON.stringify({ orderId: orderResult.insertId, userId: req.user.id, total })
-        }));
+
+MessageBody: JSON.stringify({
+  orderId: orderResult.insertId,
+  userId: req.user.id,
+  total,
+  items: verified
+})
+}));
       } catch (queueError) {
         console.error("Order saved, but SQS message failed:", queueError);
       }
